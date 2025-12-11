@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento de Atendimentos do IFPR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="atendimento.css">
+    
+</head>
+<body>
+    <header class="bg-ifpr text-white py-4">
+        <div class="container">
+            <h1 class="text-center mb-2">
+                <i class="bi bi-calendar-check"></i> Agendamento de Atendimentos do IFPR
+            </h1>
+            <p class="text-center mb-0">Sistema de agendamento para alunos e professores</p>
+        </div>
+    </header>
+
+    <div class="container my-5">
+       
+        <section class="mb-4">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-ifpr-verde fw-bold">
+                                <i class="bi bi-search"></i> Buscar Professor:
+                            </label>
+                            <input type="text" class="form-control" id="buscar-professor" 
+                                   placeholder="Digite o nome do professor..." 
+                                   onkeyup="filtrarProfessores()">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-ifpr-verde fw-bold">
+                                <i class="bi bi-book"></i> Filtrar por Disciplina:
+                            </label>
+                            <select class="form-select" id="filtrar-disciplina" onchange="filtrarProfessores()">
+                                <option value="">Todas as disciplinas</option>
+                                <option value="Informática">Informática</option>
+                                <option value="Química">Química</option>
+                                <option value="Inglês">Inglês</option>
+                                <option value="Geografia">Geografia</option>
+                                <option value="Artes">Artes</option>
+                                <option value="Espanhol">Espanhol</option>
+                                <option value="Biologia">Biologia</option>
+                                <option value="Filosofia">Filosofia</option>
+                                <option value="Física">Física</option>
+                                <option value="Português">Português</option>
+                                <option value="Gerenciamento de projetos">Gerenciamento de projetos</option>
+                                <option value="Matemática">Matemática</option>
+                                <option value="Sociologia">Sociologia</option>
+                                <option value="História">História</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-5">
+            <h2 class="text-ifpr-verde border-bottom border-ifpr pb-2 mb-4">
+                <i class="bi bi-people-fill"></i> Professores Disponíveis
+            </h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="artur.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Artur Monteiro da Costa</h5>
+                                <small>Informática</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 14:00 - 15:00</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:00</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:00</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Artur Monteiro da Costa')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="anna.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Profa. Anna Paulla Simon</h5>
+                                <small>Química</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Terça</span>
+                                <span><i class="bi bi-clock"></i> 09:00 - 10:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quinta</span>
+                                <span><i class="bi bi-clock"></i> 14:00 - 15:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Profa. Anna Paulla Simon')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="diego.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Diego Bonatti</h5>
+                                <small>Inglês</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Diego Bonatti')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="luciano.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. João Luciano Bandeira</h5>
+                                <small>Geografia</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. João Luciano Bandeira')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="deni.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Valdenir Iotti</h5>
+                                <small>Artes</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Valdenir Iotti')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="rafa.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Profa. Rafaela Marques Rafael</h5>
+                                <small>Espanhol</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Profa. Rafaela Marques Rafael')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="paulo.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Paulo Sérgio Balbino Miguel</h5>
+                                <small>Biologia</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Paulo Sérgio Balbino Miguel')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="oziel.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Oziel da Rocha</h5>
+                                <small>Filosofia</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Oziel da Rocha')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="mario.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Mario Victor Vilas Boas</h5>
+                                <small>Física</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Mario Victor Vilas Boas')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="maicon.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Maicon Rodrigues</h5>
+                                <small>Português</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Maicon Rodrigues')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="maci.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Maciel Felipe Borges</h5>
+                                <small>Informática</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Maciel Felipe Borges')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="feitosa.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Luiz Alves Feitosa Filho</h5>
+                                <small>Gerenciamento de projetos</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Luiz Alves Feitosa Filho')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="luan.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Luan Carlos Della Pasqua</h5>
+                                <small>Matemática</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Luan Carlos Della Pasqua')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="joao.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. João Paulo Rossat</h5>
+                                <small>Sociologia</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Segunda</span>
+                                <span><i class="bi bi-clock"></i> 16:00 - 17:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quarta</span>
+                                <span><i class="bi bi-clock"></i> 08:00 - 09:30</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Sexta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 11:30</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. João Paulo Rossat')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card professor-card shadow h-100">
+                        <div class="card-header bg-ifpr text-white d-flex align-items-center">
+                            <img src="fernando.png" class="professor-foto rounded-circle me-3" alt="Professor">
+                            <div>
+                                <h5 class="mb-0">Prof. Fernando Prestes de Souza</h5>
+                                <small>História</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-ifpr-verde"><i class="bi bi-clock-history"></i> Horários:</h6>
+                            <div class="d-flex justify-content-between border-bottom py-1">
+                                <span><i class="bi bi-calendar-week"></i> Terça</span>
+                                <span><i class="bi bi-clock"></i> 14:00 - 16:00</span>
+                            </div>
+                            <div class="d-flex justify-content-between py-1">
+                                <span><i class="bi bi-calendar-week"></i> Quinta</span>
+                                <span><i class="bi bi-clock"></i> 10:00 - 12:00</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-ifpr-vermelho w-100" onclick="selecionarProfessor('Prof. Fernando Prestes de Souza')">
+                                <i class="bi bi-calendar-plus"></i> Agendar Atendimento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-5" id="form-agendamento">
+            <div class="card shadow">
+                <div class="card-header bg-ifpr text-white">
+                    <h3 class="mb-0"><i class="bi bi-pencil-square"></i> Agendar Atendimento</h3>
+                </div>
+                <div class="card-body">
+                    <form onsubmit="agendarAtendimento(event)">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-ifpr-verde fw-bold">Professor:</label>
+                                <input type="text" class="form-control" id="professor" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-ifpr-verde fw-bold">Seu Nome:</label>
+                                <input type="text" class="form-control" id="aluno" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-ifpr-verde fw-bold">Seu E-mail:</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-ifpr-verde fw-bold">Data do Atendimento:</label>
+                                <input type="date" class="form-control" id="data" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-ifpr-verde fw-bold">Horário:</label>
+                                <select class="form-select" id="horario" required>
+                                    <option value="">Selecione um horário</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-ifpr-verde fw-bold">Assunto:</label>
+                                <input type="text" class="form-control" id="assunto" placeholder="Ex: Dúvida sobre cálculo" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-ifpr-verde btn-lg">
+                            <i class="bi bi-check-circle"></i> Confirmar Agendamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1">Instituto Federal do Paraná - Sistema de Agendamento de Atendimentos</p>
+            <p class="mb-0">© 2023 IFPR - Todos os direitos reservados</p>
+        </div>
+    </footer>
+    <script src="atendimento.js"></script>
+</body>
+</html>

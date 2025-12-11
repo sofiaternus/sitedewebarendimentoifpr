@@ -1,0 +1,95 @@
+ :root {
+            --verde-ifpr: #008000;
+            --vermelho-ifpr: #FF0000;
+            --branco: #FFFFFF;
+        }
+        
+        .bg-ifpr {
+            background: linear-gradient(to right, var(--verde-ifpr), var(--vermelho-ifpr));
+        }
+        
+        .text-ifpr-verde {
+            color: var(--verde-ifpr);
+        }
+        
+        .text-ifpr-vermelho {
+            color: var(--vermelho-ifpr);
+        }
+        
+        .btn-ifpr-verde {
+            background-color: var(--verde-ifpr);
+            color: var(--branco);
+            border: none;
+        }
+        
+        .btn-ifpr-vermelho {
+            background-color: var(--vermelho-ifpr);
+            color: var(--branco);
+            border: none;
+        }
+        
+        .btn-ifpr-verde:hover {
+            background-color: #006600;
+            color: var(--branco);
+        }
+        
+        .btn-ifpr-vermelho:hover {
+            background-color: #cc0000;
+            color: var(--branco);
+        }
+        
+        .border-ifpr {
+            border-left: 4px solid var(--vermelho-ifpr);
+        }
+        
+        .professor-card {
+            transition: transform 0.3s;
+        }
+        
+        .professor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .professor-foto {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 3px solid var(--branco);
+        }
+        
+        .avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* Status dos horários */
+        .status-badge {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+
+        .badge-disponivel {
+            background-color: #e8f5e8;
+            color: var(--verde-ifpr);
+        }
+
+        .badge-reservado {
+            background-color: #fff3e0;
+            color: #ff9800;
+        }
+
+        .badge-ocupado {
+            background-color: #ffebee;
+            color: var(--vermelho-ifpr);
+        }
